@@ -48,11 +48,11 @@ are in [`localization-zh-hans.md`](localization-zh-hans.md), [`localization-zh-h
 3. **Make sure the glyphs exist.** The script drives which craft-fonts faces the UI installs: a
    language whose script has no face in the build shows boxes (the test says so instead of failing).
    Fonts live in [storytold/craft-fonts](https://github.com/storytold/craft-fonts), never here; a
-   missing face is added there, not worked around in this repository. Georgian is the one exception
-   until craft-fonts has a Georgian face: `theme::font_definitions` appends an installed system face
-   (macOS SF Georgian or Arial Unicode, Windows Sylfaen, Linux Noto Sans Georgian or DejaVu Sans), read
-   from the system at run time and never shipped. Sentence-cased messages go through
-   `i18n::upper_first`, which leaves Georgian lowercase (upper-casing Mkhedruli would make Mtavruli).
+   missing face is added there, not worked around in this repository. Sentence-cased messages go
+   through `i18n::upper_first`, which leaves Georgian lowercase (upper-casing Mkhedruli would make
+   Mtavruli). Menu paths in messages use → ("View → Clear Filters"), in English and in
+   translations: Inter has no ▸ or ▾, so those paint as boxes (issue #1950).
+   `source_strings_use_paintable_symbols` checks every symbol in the code's string literals.
 4. Run `cargo xtask ci` (it includes `fmt`, `clippy`, the tests, `parity` and the wasm check).
 
 ## How a message is found
@@ -125,4 +125,5 @@ Help ▸ What's New shows `docs/whats-new.md`, and each of its lines (a heading,
 bullet, without the `- ` or `### `) is looked up like any message, so a catalog can translate the notes
 line by line (German does). A line that is re-wrapped or edited no longer matches its translation and
 shows in English until the catalog is updated; the translation gaps report counts the untranslated
-lines.
+lines. The notes may write menu paths with ▸ like the other docs: the dialog shows it as → (and the
+activity stack's ✕ as ×, the sidebar's ＋ as +), since Inter has none of them.
